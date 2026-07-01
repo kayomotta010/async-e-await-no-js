@@ -27,19 +27,19 @@ async function iniciarRadar() {
     let painelDOM = document.getElementById("telaPainel");
     let radar = new RadarService();
 
-    painelDOM.innerHTML = "🛰️ Buscando dados no satélite...";
+    painelDOM.innerHTML = "Buscando dados no satélite...";
 
     try {
         let listaPronta = await radar.buscarVoosGlobais();
 
         painelDOM.innerHTML =
-            `✔ Sucesso! Temos ${listaPronta.length} voos no radar.`;
+            `Sucesso! Temos ${listaPronta.length} voos no radar.`;
 
     } catch (erro) {
         console.error(erro);
 
         painelDOM.innerHTML =
-            "❌ Erro ao conectar com o radar. Verifique sua internet.";
+            "Erro ao conectar com o radar. Verifique sua internet.";
 
     } finally {
         console.log("Processo finalizado (sucesso ou erro).");
